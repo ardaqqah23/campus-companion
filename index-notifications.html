@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Companion — University Organizer</title>
+<style>
+:root{--ink:#25243a;--muted:#85849a;--bg:#f6f5fb;--card:#fff;--purple:#7667d8;--purple2:#eeeaff;--pink:#f4a9c7;--line:#eeedf4;--green:#54ae8b;--orange:#efa85d;--shadow:0 12px 35px rgba(48,42,91,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh;max-width:1600px;margin:auto}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#887be6,#c2a8f2);display:grid;place-items:center;color:#fff;font-size:21px}.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#aaa8b8;font-weight:700;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:12px;color:#77758d;font-size:13px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:var(--purple2);color:var(--purple);font-weight:700}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-spacer{flex:1}.bottom-nav{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;width:min(440px,calc(100% - 34px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:9px 10px;background:rgba(255,255,255,.97);border:1px solid #f0edf4;border-radius:22px;box-shadow:0 8px 28px rgba(48,42,91,.13);backdrop-filter:blur(12px)}.bottom-nav button{position:relative;border:0;background:transparent;color:#85849a;border-radius:12px;padding:8px 3px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;min-width:0}.bottom-nav button.active{color:var(--purple);font-weight:700}.bottom-nav button.active:before{content:"";position:absolute;top:-9px;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--purple)}.bottom-nav button:hover{background:#f8f6ff;color:var(--purple)}.bottom-ico{font-size:18px;line-height:1.1}
+main{padding:28px 36px 110px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}.eyebrow{font-size:11px;color:var(--muted);margin-bottom:5px}.page-title{font-size:25px;font-weight:750;letter-spacing:-.6px}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:39px;height:39px;border:1px solid var(--line);background:#fff;border-radius:12px;color:#777;position:relative}.dot{position:absolute;width:7px;height:7px;background:#f18bab;border-radius:50%;top:8px;right:8px}.avatar{width:39px;height:39px;border-radius:13px;background:#f8d9e7;color:#9b5274;display:grid;place-items:center;font-weight:700;font-size:13px}
+.view{display:none}.view.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px}.welcome h2{font-size:20px;margin:0 0 6px}.welcome p{margin:0;color:var(--muted);font-size:13px}.date-pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12px;color:#777}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat,.panel,.course-card,.item-card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:var(--purple2);color:var(--purple)}.stat strong{display:block;font-size:25px;margin-top:13px}.stat small{color:var(--muted);font-size:10px}
+.dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}.panel{padding:19px;margin-bottom:17px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.panel-head h3{margin:0;font-size:14px}.subtle{color:var(--muted);font-size:11px}.text-btn{border:0;background:none;color:var(--purple);font-size:11px;font-weight:700}
+.event-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.event-row:last-child{border:0}.time{width:56px;font-size:11px;color:var(--muted)}.event-mark{width:4px;height:36px;border-radius:5px;background:var(--purple)}.event-mark.pink{background:var(--pink)}.event-mark.green{background:var(--green)}.event-info{flex:1}.event-info b{font-size:12px;display:block}.event-info small{font-size:10px;color:var(--muted)}.tag{font-size:10px;border-radius:20px;padding:5px 8px;background:#f2efff;color:var(--purple)}.tag.pink{background:#fff0f5;color:#c76f91}.tag.green{background:#eaf7f1;color:#388e6d}
+.task{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--purple);width:16px;height:16px}.task span{font-size:12px;flex:1}.task.done span{text-decoration:line-through;color:#aaa}.task small{font-size:10px;color:var(--muted)}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px;gap:15px}.section-heading h2{font-size:20px;margin:0}.primary{border:0;border-radius:11px;background:var(--purple);color:#fff;padding:11px 15px;font-weight:700;font-size:12px;box-shadow:0 6px 14px #7667d833}.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:11px;color:#666}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.course-card{padding:18px;position:relative;overflow:hidden}
+.course-card[data-course="GDD"]{background:#f3f1ff;border-color:#e3defd}.course-card[data-course="GDD"] .course-symbol{background:#e4e0ff;color:#6d62bd}.course-card[data-course="GDD"] .tag{background:#e7e3ff;color:#6d62bd}
+.course-card[data-course="GDD-LAB"]{background:#eff9f8;border-color:#d8eeeb}.course-card[data-course="GDD-LAB"] .course-symbol{background:#dff2ef;color:#478e88}.course-card[data-course="GDD-LAB"] .tag{background:#e0f3f0;color:#478e88}
+.course-card[data-course="HCI"]{background:#eff6ff;border-color:#dceafb}.course-card[data-course="HCI"] .course-symbol{background:#dfeeff;color:#5683b6}.course-card[data-course="HCI"] .tag{background:#e2efff;color:#5683b6}
+.course-card[data-course="NETWORKS"]{background:#f0f8f2;border-color:#dceee0}.course-card[data-course="NETWORKS"] .course-symbol{background:#e0f0e4;color:#5b9270}.course-card[data-course="NETWORKS"] .tag{background:#e3f2e6;color:#5b9270}
+.course-card[data-course="WEB"]{background:#f1f4ff;border-color:#dfe5fb}.course-card[data-course="WEB"] .course-symbol{background:#e1e8ff;color:#657dbb}.course-card[data-course="WEB"] .tag{background:#e4eaff;color:#657dbb}
+.course-card[data-course="ROAD"]{background:#eef8fb;border-color:#d9edf2}.course-card[data-course="ROAD"] .course-symbol{background:#dff0f5;color:#52899a}.course-card[data-course="ROAD"] .tag{background:#e0f2f6;color:#52899a}.course-top{display:flex;justify-content:space-between;align-items:center}.course-symbol{width:39px;height:39px;border-radius:13px;background:#eeeaff;display:grid;place-items:center;color:var(--purple);font-size:17px}.course-card h3{font-size:14px;margin:15px 0 5px}.course-card p{font-size:11px;color:var(--muted);margin:0 0 15px}.course-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}.absence-strip{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;font-size:12px;color:var(--ink)}.absence-main{display:flex;align-items:center;gap:7px}.absence-main b{font-size:13px}.absence-left{font-size:11px;color:var(--muted);padding-left:0}
+.list-panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.list-head,.list-line{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;gap:12px;align-items:center;padding:14px 17px}.list-head{background:#faf9fd;color:#9995aa;font-size:10px;text-transform:uppercase;letter-spacing:.8px}.list-line{border-top:1px solid var(--line);font-size:12px}.list-line b{font-size:12px}.list-line small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:220px}.day h4{margin:0 0 12px;font-size:12px}.day h4 small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.slot{padding:9px;border-radius:10px;background:#f0edff;margin-bottom:8px}.slot.p{background:#fff0f5}.slot.g{background:#eaf7f1}.slot b{display:block;font-size:10px}.slot small{font-size:9px;color:#777}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.cal-day{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:68px;padding:8px;font-size:11px}.cal-day.muted{opacity:.4}.cal-day.today{border:2px solid var(--purple)}.cal-day em{display:block;margin-top:7px;font-size:9px;color:var(--purple);font-style:normal}
+.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}.card-actions{display:flex;gap:7px;margin-top:12px}.mini-btn{border:1px solid var(--line);background:#fff;color:var(--purple);border-radius:8px;padding:6px 9px;font-size:10px}.detail-line{font-size:10px;color:var(--muted);margin-top:6px}.score{font-weight:800;color:var(--purple)}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#201d36a6;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:19px;padding:23px;width:min(430px,100%);box-shadow:0 20px 60px #17142a44}.modal h3{margin:0 0 17px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);outline-color:var(--purple)}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#29263e;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+@media(max-width:950px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.cards-grid{grid-template-columns:repeat(2,1fr)}main{padding:24px}}
+@media(max-width:700px){.app{display:block}.sidebar{position:sticky;top:0;z-index:3;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);display:block}.brand{display:none}.sidebar nav{display:flex;overflow-x:auto;gap:4px}.sidebar{position:relative;top:auto;padding:10px 12px;border:0;display:block;background:transparent}.brand{display:none}main{padding:20px 14px 110px}.bottom-nav{bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 28px);padding:8px 7px}.bottom-nav button{font-size:10px}.topbar{margin-bottom:22px}.page-title{font-size:21px}.dashboard-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.cards-grid{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}.list-head{display:none}.list-line{grid-template-columns:1fr 1fr;gap:8px}.welcome{align-items:flex-start;flex-direction:column}.date-pill{display:none}}
+
+/* Refined palette: keep course cards clean white; use soft cool colors for dashboard stats. */
+#courses .course-card{background:#fff!important;border-color:var(--line)!important}
+#courses .course-card .course-symbol{background:#f0efff!important;color:#7667d8!important}
+#courses .course-card .tag{background:#f2efff!important;color:#7667d8!important}
+.stats .stat:nth-child(1){background:#fff0f5;border-color:#f9dce8}
+.stats .stat:nth-child(1) .stat-icon{background:#f9dce8;color:#b9678c}
+.stats .stat:nth-child(2){background:#fff1e8;border-color:#f8e2d2}
+.stats .stat:nth-child(2) .stat-icon{background:#e7e2ff;color:#bd805d}
+.stats .stat:nth-child(3){background:#fffbe8;border-color:#f3edcf}
+.stats .stat:nth-child(3) .stat-icon{background:#dff1ed;color:#a18b43}
+.stats .stat:nth-child(4){background:#edf5ff;border-color:#dce9f8}
+.stats .stat:nth-child(4) .stat-icon{background:#e0f0e3;color:#5d82b4}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><strong>Campus Companion</strong><small>YOUR UNIVERSITY HUB</small></div></div>
+  <div class="sidebar-spacer"></div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">CAMPUS COMPANION / UNIVERSITY ORGANIZER</div><div class="page-title" id="pageTitle">Dashboard</div></div><div class="top-actions"><button class="icon-btn" onclick="showView('notifications')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i class="dot"></i></button><div class="avatar">✦</div></div></header>
+
+<section class="view active" id="dashboard">
+  <div class="welcome"><div><h2>Welcome back! 🌷</h2><p>Here's what's happening with your university life today.</p></div><div class="date-pill" id="todayLabel"></div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top">Enrolled courses <span class="stat-icon">▤</span></div><strong id="statCourses">4</strong><small>Across this semester</small></div>
+    <div class="stat"><div class="stat-top">Upcoming exams <span class="stat-icon">✎</span></div><strong id="statExams">2</strong><small>Don't forget to prepare</small></div>
+    <div class="stat"><div class="stat-top">Pending tasks <span class="stat-icon">☑</span></div><strong id="statTasks">3</strong><small>You've got this!</small></div>
+    <div class="stat"><div class="stat-top">Completed tasks <span class="stat-icon">✓</span></div><strong id="statDone">1</strong><small>Nice progress</small></div>
+  </div>
+  <div class="dashboard-grid">
+    <div>
+      <div class="panel"><div class="panel-head"><h3>Today's schedule</h3><button class="text-btn" onclick="showView('timetable')">View timetable →</button></div><div id="todayEvents"></div></div>
+      <div class="panel"><div class="panel-head"><h3>My courses</h3><button class="text-btn" onclick="showView('courses')">See all →</button></div><div id="dashboardCourses"></div></div>
+    </div>
+    <div>
+      <div class="panel"><div class="panel-head"><h3>Tasks to focus on</h3><button class="text-btn" onclick="showView('assignments')">All tasks →</button></div><div id="dashboardTasks"></div></div>
+      <div class="panel"><div class="panel-head"><h3>Upcoming exams</h3><button class="text-btn" onclick="showView('exams')">View all →</button></div><div id="dashboardExams"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="courses">
+  <div class="section-heading"><h2>Your courses</h2><button class="primary" onclick="openModal('course')">＋ Add course</button></div>
+  <div class="cards-grid" id="courseCards"></div>
+</section>
+<section class="view" id="exams">
+  <div class="section-heading"><h2>Exam schedule</h2><button class="primary" onclick="openModal('exam')">＋ Add exam</button></div>
+  <div class="list-panel"><div class="list-head"><span>Exam / Course</span><span>Date</span><span>Time</span><span>Status</span></div><div id="examRows"></div></div>
+</section>
+<section class="view" id="grades">
+  <div class="section-heading"><h2>My grades</h2><button class="primary" onclick="openModal('grade')">＋ Add grade</button></div>
+  <div class="panel"><div class="panel-head"><h3>Exam results & course marks</h3><span class="subtle">Add marks when results are released</span></div><div id="gradeRows"></div></div>
+</section>
+<section class="view" id="assignments">
+  <div class="section-heading"><h2>Assignments & tasks</h2><button class="primary" onclick="openModal('task')">＋ Add task</button></div>
+  <div class="panel"><div class="panel-head"><h3>Stay on top of your work</h3><span class="subtle">Tick a task when it's done</span></div><div id="taskRows"></div></div>
+</section>
+<section class="view" id="timetable">
+  <div class="section-heading"><h2>Weekly timetable</h2><span class="subtle">Sample schedule — edit to match your classes</span></div>
+  <div class="week" id="weekGrid"></div>
+</section>
+<section class="view" id="calendar">
+  <div class="section-heading"><h2>Academic calendar</h2><span class="subtle">Exams and assignment deadlines</span></div>
+  <div class="panel"><div class="panel-head"><h3 id="monthLabel"></h3><span class="subtle">Events are shown below each date</span></div><div class="calendar" id="calendarGrid"></div></div>
+</section>
+<section class="view" id="notifications">
+  <div class="section-heading"><h2>Notifications</h2><button class="secondary" onclick="toast('You are all caught up!')">Mark all as read</button></div>
+  <div class="panel"><div class="event-row"><div class="event-mark pink"></div><div class="event-info"><b>Assignment reminder</b><small>Web Application Development · Demo reminder</small></div><span class="tag pink">Reminder</span></div><div class="event-row"><div class="event-mark"></div><div class="event-info"><b>Upcoming exam</b><small>Computer Networks · Check your exam schedule</small></div><span class="tag">Exam</span></div><div class="event-row"><div class="event-mark green"></div><div class="event-info"><b>Welcome to Campus Companion!</b><small>Your organizer is ready. Add your real courses and deadlines.</small></div><span class="tag green">Welcome</span></div></div>
+</section>
+<section class="view" id="profile">
+  <div class="section-heading"><h2>Profile & settings</h2></div>
+  <div class="panel" style="max-width:600px"><div style="display:flex;align-items:center;gap:14px;margin-bottom:20px"><div class="avatar" style="width:55px;height:55px;font-size:18px">✦</div><div><b>Student profile</b><div class="subtle">University student · Campus Companion</div></div></div>
+  <div class="field"><label>Display name</label><input value="" id="profileName" placeholder="Enter your name"></div><div class="field"><label>University</label><input value="Jordan University of Science and Technology"></div><div class="field"><label>Major</label><input value="Game Design and Development"></div><button class="primary" onclick="toast('Profile details saved for this session.')">Save changes</button><p class="subtle" style="margin-top:17px">Demo prototype: your sample data is stored in this browser only. No university account or Moodle connection is active.</p></div>
+</section>
+</main>
+</div>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="active" data-view="dashboard"><span class="bottom-ico">⌂</span><span>Home</span></button>
+  <button data-view="timetable"><span class="bottom-ico">▦</span><span>Schedule</span></button>
+  <button data-view="assignments"><span class="bottom-ico">✓</span><span>Tasks</span></button>
+  <button data-view="exams"><span class="bottom-ico">◷</span><span>Exams</span></button>
+  <button data-view="courses"><span class="bottom-ico">▤</span><span>Courses</span></button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle">Add item</h3><div id="modalFields"></div><div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveModal()">Save</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const demoCourses=[
+ {name:"Game Design & Development",code:"GDD",teacher:"ربى أبو خرمة",room:"E2115",day:"Monday, Wednesday",time:"10:30",classType:"Theory",mode:"In person",color:"green",icon:"▣",absences:4,allowedAbsences:6,grade:"24/30"},
+ {name:"Game Design & Development (Lab)",code:"GDD-LAB",teacher:"ربى أبو خرمة",room:"NES01-E1L3",day:"Sunday",time:"13:00",classType:"Lab",mode:"In person",color:"green",icon:"▣",absences:2,allowedAbsences:3,grade:"23.5/30"},
+ {name:"Human Computer Interaction (HCI)",code:"HCI",teacher:"محمد عبابنة",room:"E2006",day:"Monday, Wednesday",time:"09:00",classType:"Theory",mode:"In person",color:"purple",icon:"✦",absences:0,allowedAbsences:6,grade:"21/30"},
+ {name:"Computer Networks & Security",code:"NETWORKS",teacher:"محمد عبابنة",room:"C2010",day:"Monday, Wednesday",time:"12:00",classType:"Theory",mode:"In person",color:"pink",icon:"⌘",absences:2,allowedAbsences:6,grade:"26/30"},
+ {name:"Web Application Development",code:"WEB",teacher:"مصطفى ردايدة",room:"A2120",day:"Monday, Wednesday",time:"13:30",classType:"Theory",mode:"In person",color:"purple",icon:"⌘",absences:3,allowedAbsences:6,grade:"10/15"},
+ {name:"Road Safety",code:"ROAD",teacher:"محمد الرشدان",room:"Online",day:"Sunday, Tuesday",time:"19:00",classType:"Theory",mode:"Online",color:"pink",icon:"⌘",absences:0,allowedAbsences:6,grade:"23/25"}
+];
+const demoExams=[
+ {name:"Computer Networks",type:"Midterm exam",date:futureDate(5),time:"14:00",status:"Upcoming",place:"Exam hall TBA",mode:"In person",room:"TBA",score:""},
+ {name:"Human Computer Interaction",type:"Project evaluation",date:futureDate(9),time:"11:00",status:"Upcoming",place:"Online",mode:"Online",room:"—",score:""}
+];
+const demoTasks=[
+ {name:"Finish HCI interactive prototype",course:"Human Computer Interaction",due:futureDate(2),done:false},
+ {name:"Review JavaScript callbacks",course:"Web Application Development",due:futureDate(3),done:false},
+ {name:"Prepare network layers summary",course:"Computer Networks",due:futureDate(4),done:false},
+ {name:"Organize game project assets",course:"Game Design & Development",due:futureDate(-1),done:true}
+];
+function load(key, fallback){try{const v=localStorage.getItem('campus_'+key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+let courses=load('courses',demoCourses), exams=load('exams',demoExams), tasks=load('tasks',demoTasks), grades=load('grades',[]);courses=courses.map(c=>({...c,absences:Number(c.absences??0),allowedAbsences:Number(c.allowedAbsences??6)}));
+function persist(){localStorage.setItem('campus_courses',JSON.stringify(courses));localStorage.setItem('campus_exams',JSON.stringify(exams));localStorage.setItem('campus_tasks',JSON.stringify(tasks));localStorage.setItem('campus_grades',JSON.stringify(grades))}
+function futureDate(n){let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function fmt(d){return d?new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"—"}
+function displayTime(t){if(!t)return 'Time TBA';let [h,m]=t.split(':');let d=new Date();d.setHours(+h,+m);return d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById("pageTitle").textContent=({dashboard:"Dashboard",courses:"My Courses",exams:"Exams",grades:"Grades",assignments:"Assignments",timetable:"Timetable",calendar:"Calendar",notifications:"Notifications",profile:"Profile & Settings"})[id];render()}
+document.querySelectorAll(".bottom-nav [data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function render(){
+ document.getElementById("statCourses").textContent=courses.length;document.getElementById("statExams").textContent=exams.filter(e=>e.status==='Upcoming').length;document.getElementById("statTasks").textContent=tasks.filter(t=>!t.done).length;document.getElementById("statDone").textContent=tasks.filter(t=>t.done).length;
+ document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+ document.getElementById("courseCards").innerHTML=courses.map((c,i)=>`<article class="course-card" data-course="${esc(c.code)}"><div class="course-top"><div class="course-symbol">${esc(c.icon||'▤')}</div><span class="tag">${esc(c.code)}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.teacher||'Instructor not added')}</p><div class="detail-line">${esc(c.classType||'Class type not set')} · ${esc(c.mode||'Mode not set')}</div><div class="course-meta"><span>◷ ${esc(c.day||'Day TBA')} · ${displayTime(c.time)}</span><span>${esc(c.room||'Location TBA')}</span></div><div class="absence-strip"><div class="absence-main"><span>Absences</span><b>${Number(c.absences||0)} / ${Number(c.allowedAbsences??6)}</b></div><div class="absence-left">${Math.max(0,Number(c.allowedAbsences??6)-Number(c.absences||0))} remaining</div></div><div class="card-actions"><button class="mini-btn" onclick="openModal('course',${i})">Edit details</button><button class="mini-btn" onclick="showCourseGrades(${i})">View grades</button></div></article>`).join("")||'<div class="empty">No courses yet. Add your first course.</div>';
+ document.getElementById("dashboardCourses").innerHTML=courses.slice(0,3).map(c=>`<div class="event-row"><div class="event-mark ${c.color==='pink'?'pink':c.color==='green'?'green':''}"></div><div class="event-info"><b>${esc(c.name)}</b><small>${esc(c.code)} · ${esc(c.teacher||'Instructor TBA')}</small></div><span class="tag">${esc(c.day||'TBA')}</span></div>`).join("");
+ document.getElementById("examRows").innerHTML=exams.length?exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((e,i)=>`<div class="list-line"><div><b>${esc(e.name)}</b><small>${esc(e.type)} · ${esc(e.mode||'Mode TBA')} · ${esc(e.place||e.room||'Location TBA')}</small></div><span>${fmt(e.date)}</span><span>${displayTime(e.time)}</span><span><i class="tag ${e.status==='Completed'?'green':'pink'}">${esc(e.status||'Upcoming')}</i><button class="mini-btn" onclick="openModal('exam',${exams.indexOf(e)})">Edit</button></span></div>`).join(""):'<div class="empty">No exams yet. Add your first exam.</div>';
+ document.getElementById("dashboardExams").innerHTML=exams.filter(e=>e.status!=='Completed').slice(0,3).map(e=>`<div class="event-row"><div class="event-mark pink"></div><div class="event-info"><b>${esc(e.name)}</b><small>${fmt(e.date)} · ${displayTime(e.time)} · ${esc(e.place||'Location TBA')}</small></div><span class="tag pink">Exam</span></div>`).join("")||'<div class="empty">No upcoming exams</div>';
+ document.getElementById("taskRows").innerHTML=tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"><span>${esc(t.name)}<small>${esc(t.course)} · Due ${fmt(t.due)}</small></span><span class="tag ${t.done?"green":"pink"}">${t.done?"Done":t.due<futureDate(0)?"Overdue":"Pending"}</span></div>`).join("")||'<div class="empty">No tasks yet. Add a task to get started.</div>';
+ document.getElementById("dashboardTasks").innerHTML=tasks.filter(t=>!t.done).slice(0,4).map(t=>`<div class="task"><span>${esc(t.name)}<small>${esc(t.course)} · ${fmt(t.due)}</small></span><span class="tag pink">To do</span></div>`).join("")||'<div class="empty">All caught up!</div>';
+ document.getElementById("todayEvents").innerHTML=courses.filter(c=>c.day===new Date().toLocaleDateString('en-US',{weekday:'long'})).map(c=>`<div class="event-row"><div class="time">${displayTime(c.time)}</div><div class="event-mark"></div><div class="event-info"><b>${esc(c.name)}</b><small>${esc(c.classType||'Class')} · ${esc(c.mode||'')} · ${esc(c.room||'')}</small></div><span class="tag">${esc(c.code)}</span></div>`).join('')||'<div class="empty">No class details for today yet. Update your course schedule.</div>';
+ document.getElementById("gradeRows").innerHTML=grades.length?grades.map((g,i)=>`<div class="event-row"><div class="event-mark green"></div><div class="event-info"><b>${esc(g.course)} — ${esc(g.assessment)}</b><small>${fmt(g.date)} · ${esc(g.note||'')}</small></div><span class="score">${esc(g.score)} / ${esc(g.total)}</span><button class="mini-btn" onclick="openModal('grade',${i})">Edit</button></div>`).join(''):'<div class="empty">No grades added yet. Add a result after you receive it.</div>';
+ renderWeek();renderCalendar();persist();
+}
+function renderWeek(){
+ const days=["Sunday","Monday","Tuesday","Wednesday","Thursday"];
+ const dayNames={Sunday:"Sunday",Monday:"Monday",Tuesday:"Tuesday",Wednesday:"Wednesday",Thursday:"Thursday"};
+ document.getElementById("weekGrid").innerHTML=days.map(day=>{
+   const dayCourses=courses.filter(c=>(c.day||"").split(",").map(x=>x.trim()).includes(day)).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+   return `<div class="day"><h4>${dayNames[day]}<small>Weekly schedule</small></h4>${dayCourses.map(c=>`<div class="slot ${c.color==='pink'?'p':c.color==='green'?'g':''}"><b>${esc(c.name)}</b><small>${displayTime(c.time)} · ${esc(c.room||'TBA')}<br>${esc(c.classType||'Class')} · ${esc(c.mode||'')}</small><button class="mini-btn" onclick="openModal('course',${courses.indexOf(c)})">Edit</button></div>`).join("")||'<div class="subtle">No classes</div>'}</div>`;
+ }).join("");
+}
+function renderCalendar(){let now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();document.getElementById("monthLabel").textContent=now.toLocaleDateString("en-US",{month:"long",year:"numeric"});let cells=[];["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>cells.push(`<div class="cal-day" style="min-height:auto;background:#faf9fd;color:#999">${d}</div>`));for(let i=0;i<first;i++)cells.push('<div class="cal-day muted"></div>');for(let d=1;d<=days;d++){let date=new Date(y,m,d).toISOString().slice(0,10),ev=[...exams.filter(e=>e.date===date).map(e=>"Exam"),...tasks.filter(t=>t.due===date).map(t=>"Task")];cells.push(`<div class="cal-day ${d===now.getDate()?"today":""}">${d}${ev.map(x=>`<em>${x}</em>`).join("")}</div>`)}document.getElementById("calendarGrid").innerHTML=cells.join("")}
+function toggleTask(i){tasks[i].done=!tasks[i].done;render();toast(tasks[i].done?"Task completed ✓":"Task marked as pending")}
+let modalType='',editIndex=null;
+function field(label,id,value='',type='text',placeholder=''){return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" value="${esc(value??'')}" placeholder="${placeholder}"></div>`}
+function selectField(label,id,options,value){return `<div class="field"><label>${label}</label><select id="${id}">${options.map(x=>`<option ${x===value?'selected':''}>${x}</option>`).join('')}</select></div>`}
+function openModal(type,index=null){modalType=type;editIndex=index;let f='',title='';let v=index===null?{}:(type==='course'?courses[index]:type==='exam'?exams[index]:type==='grade'?grades[index]:{});
+ if(type==='course'){title=index===null?'Add a course':'Edit course details';f=field('Course name','fName',v.name,'text','Course name')+field('Course code','fCode',v.code,'text','e.g. CPE 220')+field('Doctor / instructor','fTeacher',v.teacher,'text','Doctor name')+selectField('Lecture day','fDay',['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],v.day||'Sunday')+field('Lecture time','fTime',v.time,'time')+field('Lecture location / building / room','fRoom',v.room,'text','Building and room')+selectField('Class type','fClassType',['Theory','Lab','Tutorial','Practical'],v.classType||'Theory')+selectField('Attendance mode',['fMode'][0],['In person','Online','Hybrid'],v.mode||'In person')+field('Absences so far','fAbsences',v.absences??0,'number','0')+field('Allowed absences','fAllowedAbsences',v.allowedAbsences??6,'number','6')}
+ if(type==='exam'){title=index===null?'Add an exam':'Edit exam details';f=selectField('Course','fName',courses.map(c=>c.name),v.name||courses[0]?.name||'')+field('Exam type','fType',v.type,'text','Midterm / Final / Quiz')+field('Exam date','fDate',v.date,'date')+field('Exam time','fTime',v.time,'time')+selectField('Exam mode','fMode',['In person','Online'],v.mode||'In person')+field('Exam hall / room / online link','fPlace',v.place||v.room,'text','Hall number or online platform')+selectField('Status','fStatus',['Upcoming','Completed'],v.status||'Upcoming')}
+ if(type==='grade'){title=index===null?'Add an exam result':'Edit exam result';f=selectField('Course','fCourse',courses.map(c=>c.name),v.course||courses[0]?.name||'')+field('Assessment name','fAssessment',v.assessment,'text','e.g. Midterm 1')+field('Date','fDate',v.date||futureDate(0),'date')+field('Your mark','fScore',v.score,'number','e.g. 24')+field('Total mark','fTotal',v.total||'30','number','e.g. 30')+field('Note (optional)','fNote',v.note,'text','Optional note')}
+ if(type==='task'){title='Add an assignment or task';f=field('Task title','fName','','text','What do you need to do?')+selectField('Course','fCourse',courses.map(c=>c.name),courses[0]?.name||'')+field('Due date','fDate','','date')}
+ document.getElementById('modalTitle').textContent=title;document.getElementById('modalFields').innerHTML=f;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show');editIndex=null}
+function saveModal(){const val=id=>document.getElementById(id)?.value.trim()||'';
+ if(modalType==='course'){if(!val('fName')||!val('fCode'))return toast('Please enter course name and code.');let obj={name:val('fName'),code:val('fCode'),teacher:val('fTeacher'),day:val('fDay'),time:val('fTime'),room:val('fRoom'),classType:val('fClassType'),mode:val('fMode'),absences:Math.max(0,Number(val('fAbsences')||0)),allowedAbsences:Math.max(0,Number(val('fAllowedAbsences')||0)),color:'purple',icon:'▤'};if(obj.absences>obj.allowedAbsences)return toast('Absences cannot exceed the allowed limit.');if(editIndex===null)courses.push(obj);else courses[editIndex]=obj}
+ if(modalType==='exam'){if(!val('fDate'))return toast('Please choose an exam date.');let obj={name:val('fName'),type:val('fType')||'Exam',date:val('fDate'),time:val('fTime'),mode:val('fMode'),place:val('fPlace'),status:val('fStatus')};if(editIndex===null)exams.push(obj);else exams[editIndex]=obj}
+ if(modalType==='grade'){if(!val('fAssessment')||val('fScore')===''||val('fTotal')==='')return toast('Enter assessment name and marks.');let score=Number(val('fScore')),total=Number(val('fTotal'));if(score<0||total<=0||score>total)return toast('Check the marks: score must be between 0 and total.');let obj={course:val('fCourse'),assessment:val('fAssessment'),date:val('fDate'),score:String(score),total:String(total),note:val('fNote')};if(editIndex===null)grades.push(obj);else grades[editIndex]=obj}
+ if(modalType==='task'){if(!val('fName')||!val('fDate'))return toast('Please enter a task and due date.');tasks.push({name:val('fName'),course:val('fCourse'),due:val('fDate'),done:false})}
+ closeModal();render();toast('Saved successfully!')}
+function showCourseGrades(i){showView('grades');let name=courses[i].name;document.getElementById('gradeRows').innerHTML=grades.filter(g=>g.course===name).map(g=>`<div class="event-row"><div class="event-info"><b>${esc(g.assessment)}</b><small>${fmt(g.date)}</small></div><span class="score">${esc(g.score)} / ${esc(g.total)}</span></div>`).join('')||'<div class="empty">No marks recorded for this course yet.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let toastTimer;function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
+render();
+</script>
+</body>
+</html>
