@@ -48,6 +48,92 @@ main{padding:28px 36px 110px;min-width:0}.topbar{display:flex;justify-content:sp
 .stats .stat:nth-child(3) .stat-icon{background:#dff1ed;color:#a18b43}
 .stats .stat:nth-child(4){background:#edf5ff;border-color:#dce9f8}
 .stats .stat:nth-child(4) .stat-icon{background:#e0f0e3;color:#5d82b4}
+
+/* Dark mode */
+body.dark-theme{
+  --ink:#eeeaf8;
+  --muted:#aaa5bd;
+  --bg:#171624;
+  --card:#242235;
+  --purple:#a99af7;
+  --purple2:#35304f;
+  --line:#39364d;
+  --shadow:0 12px 35px rgba(0,0,0,.22);
+  color:var(--ink);
+}
+body.dark-theme .sidebar,
+body.dark-theme .bottom-nav,
+body.dark-theme .panel,
+body.dark-theme .course-card,
+body.dark-theme .item-card,
+body.dark-theme .list-panel,
+body.dark-theme .day,
+body.dark-theme .cal-day,
+body.dark-theme .modal,
+body.dark-theme .secondary,
+body.dark-theme .mini-btn,
+body.dark-theme .icon-btn,
+body.dark-theme .date-pill{
+  background:#242235;
+  color:var(--ink);
+  border-color:var(--line);
+}
+body.dark-theme .nav button{color:#b9b4ca}
+body.dark-theme .nav button.active,
+body.dark-theme .nav button:hover,
+body.dark-theme .bottom-nav button:hover{background:#35304f;color:#c3b8ff}
+body.dark-theme .bottom-nav{background:rgba(36,34,53,.97);border-color:var(--line)}
+body.dark-theme .bottom-nav button{color:#aaa5bd}
+body.dark-theme .bottom-nav button.active{color:#b8aaff}
+body.dark-theme .bottom-nav button.active:before{background:#a99af7}
+body.dark-theme .icon-btn{color:#d8d2e8}
+body.dark-theme .avatar{background:#493047;color:#f4b9d2}
+body.dark-theme .stat,
+body.dark-theme .stats .stat:nth-child(1),
+body.dark-theme .stats .stat:nth-child(2),
+body.dark-theme .stats .stat:nth-child(3),
+body.dark-theme .stats .stat:nth-child(4){
+  background:#29263c;border-color:#403b57;color:var(--ink)
+}
+body.dark-theme .stat-icon{background:#393352;color:#c1b5ff}
+body.dark-theme #courses .course-card,
+body.dark-theme #courses .course-card[data-course],
+body.dark-theme .course-card[data-course="GDD"],
+body.dark-theme .course-card[data-course="GDD-LAB"],
+body.dark-theme .course-card[data-course="HCI"],
+body.dark-theme .course-card[data-course="NETWORKS"],
+body.dark-theme .course-card[data-course="WEB"],
+body.dark-theme .course-card[data-course="ROAD"]{
+  background:#242235!important;border-color:#39364d!important;color:var(--ink)
+}
+body.dark-theme #courses .course-card .course-symbol,
+body.dark-theme .course-card .course-symbol{background:#393352!important;color:#c1b5ff!important}
+body.dark-theme #courses .course-card .tag,
+body.dark-theme .course-card .tag{background:#393352!important;color:#c1b5ff!important}
+body.dark-theme .list-head{background:#2d2a40;color:#aaa5bd}
+body.dark-theme .slot{background:#35304f;color:var(--ink)}
+body.dark-theme .slot.p{background:#493044}
+body.dark-theme .slot.g{background:#294238}
+body.dark-theme .field input,
+body.dark-theme .field select{
+  background:#1d1b2b;color:var(--ink);border-color:var(--line)
+}
+body.dark-theme .modal{background:#242235}
+body.dark-theme .tag{background:#393352;color:#c1b5ff}
+body.dark-theme .tag.pink{background:#493044;color:#f2a9c7}
+body.dark-theme .tag.green{background:#294238;color:#91d2b4}
+body.dark-theme .secondary,
+body.dark-theme .mini-btn{color:#c1b5ff}
+body.dark-theme .event-row,
+body.dark-theme .task,
+body.dark-theme .course-meta,
+body.dark-theme .list-line{border-color:var(--line)}
+body.dark-theme .cal-day[style]{background:#2d2a40!important;color:#aaa5bd!important}
+body.dark-theme .toast{background:#eeeaf8;color:#242235}
+body.dark-theme .empty{color:var(--muted)}
+body.dark-theme .task.done span{color:#777287}
+.theme-toggle{font-size:17px}
+
 </style>
 </head>
 <body>
@@ -57,7 +143,7 @@ main{padding:28px 36px 110px;min-width:0}.topbar{display:flex;justify-content:sp
   <div class="sidebar-spacer"></div>
 </aside>
 <main>
-<header class="topbar"><div><div class="eyebrow">CAMPUS COMPANION / UNIVERSITY ORGANIZER</div><div class="page-title" id="pageTitle">Dashboard</div></div><div class="top-actions"><button class="icon-btn" onclick="showView('notifications')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i class="dot"></i></button><div class="avatar">✦</div></div></header>
+<header class="topbar"><div><div class="eyebrow">CAMPUS COMPANION / UNIVERSITY ORGANIZER</div><div class="page-title" id="pageTitle">Dashboard</div></div><div class="top-actions"><button class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Switch color theme" title="Switch color theme" id="themeToggle">🌙</button><button class="icon-btn" onclick="showView('notifications')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i class="dot"></i></button><div class="avatar">✦</div></div></header>
 
 <section class="view active" id="dashboard">
   <div class="welcome"><div><h2>Welcome back! 🌷</h2><p>Here's what's happening with your university life today.</p></div><div class="date-pill" id="todayLabel"></div></div>
@@ -193,6 +279,25 @@ function saveModal(){const val=id=>document.getElementById(id)?.value.trim()||''
 function showCourseGrades(i){showView('grades');let name=courses[i].name;document.getElementById('gradeRows').innerHTML=grades.filter(g=>g.course===name).map(g=>`<div class="event-row"><div class="event-info"><b>${esc(g.assessment)}</b><small>${fmt(g.date)}</small></div><span class="score">${esc(g.score)} / ${esc(g.total)}</span></div>`).join('')||'<div class="empty">No marks recorded for this course yet.</div>'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let toastTimer;function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
+
+function applyTheme(theme){
+  const dark = theme === 'dark';
+  document.body.classList.toggle('dark-theme', dark);
+  const button = document.getElementById('themeToggle');
+  if(button){
+    button.textContent = dark ? '☀️' : '🌙';
+    button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    button.setAttribute('aria-label', button.title);
+  }
+}
+function toggleTheme(){
+  const next = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+  localStorage.setItem('campus_theme', next);
+  applyTheme(next);
+  toast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+}
+applyTheme(localStorage.getItem('campus_theme') || 'light');
+
 render();
 </script>
 </body>
