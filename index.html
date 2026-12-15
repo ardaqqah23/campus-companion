@@ -49,6 +49,13 @@ main{padding:28px 36px 110px;min-width:0}.topbar{display:flex;justify-content:sp
 .stats .stat:nth-child(4){background:#edf5ff;border-color:#dce9f8}
 .stats .stat:nth-child(4) .stat-icon{background:#e0f0e3;color:#5d82b4}
 </style>
+
+<meta name="theme-color" content="#7667d8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Campus Companion">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
 <body>
 <div class="app">
@@ -194,6 +201,16 @@ function showCourseGrades(i){showView('grades');let name=courses[i].name;documen
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let toastTimer;function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
 render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.error("Service worker registration failed:", error);
+    });
+  });
+}
 </script>
 </body>
 </html>
